@@ -94,19 +94,14 @@ require("lazy").setup({
   -- LeetCode
   {
     "kawre/leetcode.nvim",
+    build = ":TSUpdate html",
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-telescope/telescope.nvim",
       "MunifTanjim/nui.nvim",
     },
     config = function()
-      require("leetcode").setup({
-        arg = "leetcode",
-        lang = "python3",
-        storage = {
-          home = vim.fn.expand("~/.leetcode"),
-        },
-      })
+      require("plugins.leetcode")
     end,
   },
 
@@ -175,6 +170,15 @@ require("lazy").setup({
     end,
   },
   { "L3MON4D3/LuaSnip", opts = {} },
+
+  -- Autopairs: auto-close brackets (), [], {}, "", ''
+  {
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    config = function()
+      require("plugins.autopairs")
+    end,
+  },
 
   -- Inline git blame
   {

@@ -39,6 +39,18 @@ map("n", "<leader>gb", function() vim.cmd("GitBlameToggle") end, { desc = "Toggl
 map("n", "<leader>lc", "<cmd>Leet<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: open UI" }))
 map("n", "<leader>ld", "<cmd>Leet daily<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: daily problem" }))
 map("n", "<leader>ll", "<cmd>Leet list<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: problem list" }))
+map("n", "<leader>lR", "<cmd>Leet random<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: random problem" }))
+map("n", "<leader>lr", "<cmd>Leet run<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: run/test code" }))
+map("n", "<leader>ls", "<cmd>Leet submit<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: submit solution" }))
+map("n", "<leader>lo", "<cmd>Leet console<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: toggle console" }))
+map("n", "<leader>li", "<cmd>Leet info<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: problem info" }))
+map("n", "<leader>lt", "<cmd>Leet desc<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: toggle description" }))
+map("n", "<leader>lL", "<cmd>Leet lang<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: switch language" }))
+map("n", "<leader>lb", "<cmd>Leet tabs<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: switch problem tab" }))
+map("n", "<leader>la", "<cmd>Leet last_submit<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: load last submit" }))
+map("n", "<leader>lz", "<cmd>Leet reset<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: reset code" }))
+map("n", "<leader>lu", "<cmd>LeetSync<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: sync/update cookie" }))
+map("n", "<leader>lx", "<cmd>Leet exit<CR>", vim.tbl_extend("force", opts, { desc = "LeetCode: exit UI" }))
 
 
 map("n", "<leader>mp", "<cmd>Glow<CR>", vim.tbl_extend("force", opts, { desc = "Markdown Preview" }))
