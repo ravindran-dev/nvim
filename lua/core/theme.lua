@@ -1,3 +1,10 @@
+-- Colours come from the active Dmon theme. The rest of this file is the
+-- fallback look for a machine without Dmon.
+if require("core.dmon").setup() then
+  return
+end
+vim.o.background = "dark"
+
 require("tokyonight").setup({
   style = "night", 
   transparent = false,

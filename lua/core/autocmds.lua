@@ -36,12 +36,16 @@ vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
 
 vim.api.nvim_create_autocmd("CursorHold", {
   callback = function()
-    vim.api.nvim_set_hl(0, "CursorLine", { bg = "#111111" })
+    if not require("core.dmon").tokens() then
+      vim.api.nvim_set_hl(0, "CursorLine", { bg = "#111111" })
+    end
   end,
 })
 
 vim.api.nvim_create_autocmd("CursorMoved", {
   callback = function()
-    vim.api.nvim_set_hl(0, "CursorLine", { bg = "#0a0a0a" })
+    if not require("core.dmon").tokens() then
+      vim.api.nvim_set_hl(0, "CursorLine", { bg = "#0a0a0a" })
+    end
   end,
 })
