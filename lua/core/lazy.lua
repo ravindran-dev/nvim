@@ -128,7 +128,7 @@ require("lazy").setup({
   -- Telescope
   {
     "nvim-telescope/telescope.nvim",
-    branch = "0.1.x",
+    tag = "v0.2.2",
     dependencies = { "nvim-lua/plenary.nvim" },
     cmd = "Telescope",
   },
@@ -136,6 +136,8 @@ require("lazy").setup({
   -- Treesitter
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
     config = function()
       require("plugins.treesitter")
