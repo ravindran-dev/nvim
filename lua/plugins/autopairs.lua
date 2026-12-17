@@ -9,8 +9,8 @@ npairs.setup({
   ts_config = {
     lua = { "string" },
     javascript = { "template_string" },
-    cpp = true,
-    c = true,
+    cpp = { "string_literal", "raw_string_literal", "char_literal", "comment" },
+    c = { "string_literal", "char_literal", "comment" },
   },
   disable_filetype = { "TelescopePrompt", "spectre_panel" },
   fast_wrap = {
