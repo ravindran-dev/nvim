@@ -113,7 +113,7 @@ local function wait_for_login(flow)
       return
     end
     flow.deadline = vim.uv.hrtime() + login_window_seconds * 1e9
-    notify("Finish signing in with Google in your browser. Neovim will sync automatically.")
+    notify("Finish signing in on LeetCode in your browser. Neovim will sync automatically.")
   elseif vim.uv.hrtime() >= flow.deadline then
     finish(flow, "Sign-in timed out. Run :LeetSync to try again.", vim.log.levels.WARN)
     return
@@ -245,6 +245,9 @@ function M.sync(browser)
 end
 
 function M.setup()
+  package.loaded["leetcode-ui.group.page.signin"] = require("core.leetcode_signin")(function()
+    M.sync()
+  end)
   vim.cmd([[cnoreabbrev <expr> leet getcmdtype() ==# ':' && getcmdline() ==# 'leet' ? 'Leet' : 'leet']])
   vim.api.nvim_create_user_command("LeetSync", function(args)
     M.sync(args.args ~= "" and args.args or nil)
